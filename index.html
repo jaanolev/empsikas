@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMPSI - Lihasanatoomia | Flexflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #f5f2ed;
+            --bg-card: #ffffff;
+            --accent-primary: #8fae8b;
+            --accent-secondary: #c9a9a6;
+            --accent-tertiary: #d4a574;
+            --text-primary: #3d3935;
+            --text-secondary: #5a5550;
+            --text-muted: #8a857e;
+            --border-color: #e8e4de;
+            --muscle-inactive: #d4cfc7;
+            --muscle-hover: #c9a9a6;
+            --muscle-active: #8fae8b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Soft organic background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 10%, rgba(143, 174, 139, 0.12) 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 85%, rgba(201, 169, 166, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 60%, rgba(212, 165, 116, 0.08) 0%, transparent 60%);
+        }
+
+        .bg-grid {
+            display: none;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: var(--accent-primary);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border-color);
+        }
+
+        .flexflow-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--accent-secondary);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            padding: 0.25rem;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .view-btn {
+            padding: 0.65rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-btn:hover {
+            color: var(--text-primary);
+            background: rgba(143, 174, 139, 0.1);
+        }
+
+        .view-btn.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        /* Age Selector */
+        .age-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .age-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        .age-select {
+            padding: 0.65rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a857e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .age-select:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .age-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(143, 174, 139, 0.15);
+        }
+
+        .age-select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        /* Age Badge */
+        .age-badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: rgba(143, 174, 139, 0.15);
+            color: var(--accent-primary);
+            border-radius: 15px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+
+        .age-badge.recommended {
+            background: rgba(143, 174, 139, 0.2);
+            color: #6a9466;
+        }
+
+        .age-badge.caution {
+            background: rgba(212, 165, 116, 0.25);
+            color: #b8864a;
+        }
+
+        .age-badge.not-recommended {
+            background: rgba(201, 169, 166, 0.3);
+            color: #9a7673;
+        }
+
+        /* Age Info Banner */
+        .age-info-banner {
+            background: linear-gradient(135deg, rgba(143, 174, 139, 0.1), rgba(201, 169, 166, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .age-info-icon {
+            font-size: 1.5rem;
+        }
+
+        .age-info-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .age-info-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Main layout */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 2rem;
+            padding: 2rem 4rem;
+            min-height: calc(100vh - 120px);
+        }
+
+        /* Body viewer */
+        .body-viewer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .body-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .human-body {
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+        }
+
+        .human-body .muscle-group {
+            fill: var(--muscle-inactive);
+            stroke: rgba(61, 57, 53, 0.1);
+            stroke-width: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .human-body .muscle-group:hover {
+            fill: var(--muscle-hover);
+            stroke: var(--accent-secondary);
+            stroke-width: 2;
+        }
+
+        .human-body .muscle-group.active {
+            fill: var(--muscle-active);
+            stroke: #6a9466;
+            stroke-width: 2;
+            filter: drop-shadow(0 0 12px rgba(143, 174, 139, 0.4));
+        }
+
+        .human-body .body-outline {
+            fill: none;
+            stroke: rgba(61, 57, 53, 0.2);
+            stroke-width: 1;
+        }
+
+        /* Exercise Animation Viewer */
+        .exercise-viewer {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .exercise-viewer.active {
+            display: flex;
+        }
+
+        .body-container.hidden {
+            display: none;
+        }
+
+        .exercise-animation {
+            width: 100%;
+            height: 500px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .exercise-animation svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .back-to-muscle {
+            margin-top: 1.5rem;
+            padding: 0.75rem 2rem;
+            background: transparent;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-primary);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-to-muscle:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .exercise-title-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--accent-primary);
+        }
+
+        .exercise-instructions {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .instruction-step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .instruction-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Animated figure styles */
+        .exercise-figure {
+            stroke: var(--accent-secondary);
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .exercise-weight {
+            fill: var(--accent-tertiary);
+            stroke: none;
+        }
+
+        .exercise-bench {
+            fill: var(--muscle-inactive);
+            stroke: rgba(61, 57, 53, 0.2);
+            stroke-width: 2;
+        }
+
+        .exercise-floor {
+            stroke: rgba(61, 57, 53, 0.15);
+            stroke-width: 2;
+        }
+
+        .muscle-highlight {
+            fill: var(--accent-primary);
+            opacity: 0.35;
+        }
+
+        /* Info panel */
+        .info-panel {
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+            position: sticky;
+            top: 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+        }
+
+        .info-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .info-panel::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 3px;
+        }
+
+        .info-panel::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .info-panel::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .muscle-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .muscle-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .muscle-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 12px;
+            height: 2px;
+            background: var(--accent-primary);
+            border-radius: 1px;
+        }
+
+        .info-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Exercise cards */
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .exercise-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(5px);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(143, 174, 139, 0.12);
+        }
+
+        .exercise-card::after {
+            content: '▶ Vaata animatsiooni';
+            display: block;
+            font-size: 0.65rem;
+            color: var(--accent-primary);
+            margin-top: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .exercise-card:hover::after {
+            opacity: 1;
+        }
+
+        .exercise-card.dimmed {
+            opacity: 0.6;
+            border-color: rgba(201, 169, 166, 0.3);
+        }
+
+        .exercise-card.dimmed:hover {
+            opacity: 0.8;
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .exercise-alternative {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.75rem;
+        }
+
+        .alt-label {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .alt-name {
+            color: var(--text-primary);
+            font-weight: 600;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .alt-reason {
+            color: var(--text-muted);
+            font-style: italic;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .age-guidelines li::before {
+            content: '🌿';
+            color: var(--accent-primary);
+        }
+
+        .exercise-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .exercise-details {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .exercise-type {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: rgba(143, 174, 139, 0.15);
+            color: var(--accent-primary);
+            border-radius: 12px;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Exercise card meta row */
+        .exercise-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .has-video-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.5rem;
+            background: rgba(201, 169, 166, 0.2);
+            color: var(--accent-secondary);
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* YouTube Player Section */
+        .youtube-player-section {
+            width: 100%;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .youtube-player-section.active {
+            display: block;
+        }
+
+        .youtube-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .youtube-player-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .youtube-player-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .youtube-player-container .no-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Tips section */
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-list li::before {
+            content: '✦';
+            color: var(--accent-primary);
+            flex-shrink: 0;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .empty-text {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Muscle groups legend */
+        .muscle-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .legend-item {
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .legend-item:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+            box-shadow: 0 2px 10px rgba(143, 174, 139, 0.15);
+        }
+
+        .legend-item.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .info-panel {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+
+            header {
+                padding: 1rem 2rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .muscle-group.active {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-section {
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .info-section:nth-child(1) { animation-delay: 0.1s; }
+        .info-section:nth-child(2) { animation-delay: 0.2s; }
+        .info-section:nth-child(3) { animation-delay: 0.3s; }
+        .info-section:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <div>
+            <div class="logo-wrapper">
+                <div class="logo">EMPSI</div>
+                <div class="logo-divider"></div>
+                <div class="flexflow-brand">by Flexflow</div>
+            </div>
+            <div class="tagline">Lihasanatoomia naistele</div>
+        </div>
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="front">Eestvaade</button>
+            <button class="view-btn" data-view="back">Tagantvaade</button>
+        </div>
+        <div class="age-selector">
+            <label class="age-label">Vanusegrupp</label>
+            <select id="age-select" class="age-select">
+                <option value="youth">Noor (12-17)</option>
+                <option value="young-adult" selected>Täiskasvanu (18-35)</option>
+                <option value="adult">Keskiga (36-55)</option>
+                <option value="senior">Seenior (55+)</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="body-viewer">
+            <div class="body-container">
+                <!-- Front View SVG -->
+                <svg class="human-body" id="front-view" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Head outline -->
+                    <ellipse class="body-outline" cx="200" cy="45" rx="35" ry="42"/>
+                    
+                    <!-- Neck -->
+                    <path class="muscle-group" data-muscle="neck" d="M180,85 L185,75 L215,75 L220,85 L230,115 L170,115 Z"/>
+                    
+                    <!-- Shoulders/Deltoids -->
+                    <path class="muscle-group" data-muscle="shoulders" d="M170,115 L140,125 L120,150 L125,175 L150,170 L170,145 Z"/>
+                    <path class="muscle-group" data-muscle="shoulders" d="M230,115 L260,125 L280,150 L275,175 L250,170 L230,145 Z"/>
+                    
+                    <!-- Chest/Pectorals -->
+                    <path class="muscle-group" data-muscle="chest" d="M150,140 L170,120 L200,118 L230,120 L250,140 L250,185 L230,200 L200,205 L170,200 L150,185 Z"/>
+                    
+                    <!-- Biceps -->
+                    <path class="muscle-group" data-muscle="biceps" d="M120,175 L130,175 L145,180 L150,220 L145,270 L130,275 L115,265 L110,220 Z"/>
+                    <path class="muscle-group" data-muscle="biceps" d="M280,175 L270,175 L255,180 L250,220 L255,270 L270,275 L285,265 L290,220 Z"/>
+                    
+                    <!-- Forearms -->
+                    <path class="muscle-group" data-muscle="forearms" d="M115,275 L140,280 L145,320 L140,370 L125,375 L105,365 L100,320 Z"/>
+                    <path class="muscle-group" data-muscle="forearms" d="M285,275 L260,280 L255,320 L260,370 L275,375 L295,365 L300,320 Z"/>
+                    
+                    <!-- Abs -->
+                    <path class="muscle-group" data-muscle="abs" d="M170,210 L230,210 L235,280 L230,350 L200,360 L170,350 L165,280 Z"/>
+                    
+                    <!-- Obliques -->
+                    <path class="muscle-group" data-muscle="obliques" d="M150,200 L170,210 L165,280 L170,350 L155,365 L140,340 L135,270 L140,200 Z"/>
+                    <path class="muscle-group" data-muscle="obliques" d="M250,200 L230,210 L235,280 L230,350 L245,365 L260,340 L265,270 L260,200 Z"/>
+                    
+                    <!-- Quads -->
+                    <path class="muscle-group" data-muscle="quads" d="M155,370 L185,365 L200,370 L195,450 L190,520 L160,530 L145,510 L140,430 Z"/>
+                    <path class="muscle-group" data-muscle="quads" d="M245,370 L215,365 L200,370 L205,450 L210,520 L240,530 L255,510 L260,430 Z"/>
+                    
+                    <!-- Calves Front -->
+                    <path class="muscle-group" data-muscle="calves" d="M150,540 L180,535 L185,590 L180,650 L155,660 L140,640 L135,580 Z"/>
+                    <path class="muscle-group" data-muscle="calves" d="M250,540 L220,535 L215,590 L220,650 L245,660 L260,640 L265,580 Z"/>
+                </svg>
+
+                <!-- Back View SVG -->
+                <svg class="human-body" id="back-view" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                    <!-- Head outline -->
+                    <ellipse class="body-outline" cx="200" cy="45" rx="35" ry="42"/>
+                    
+                    <!-- Neck/Traps -->
+                    <path class="muscle-group" data-muscle="traps" d="M175,85 L225,85 L250,120 L260,160 L230,145 L200,140 L170,145 L140,160 L150,120 Z"/>
+                    
+                    <!-- Rear Deltoids -->
+                    <path class="muscle-group" data-muscle="shoulders" d="M140,155 L170,145 L170,180 L150,190 L125,185 L120,165 Z"/>
+                    <path class="muscle-group" data-muscle="shoulders" d="M260,155 L230,145 L230,180 L250,190 L275,185 L280,165 Z"/>
+                    
+                    <!-- Upper Back/Rhomboids -->
+                    <path class="muscle-group" data-muscle="upper-back" d="M170,145 L200,140 L230,145 L230,195 L200,200 L170,195 Z"/>
+                    
+                    <!-- Lats -->
+                    <path class="muscle-group" data-muscle="lats" d="M145,195 L170,195 L175,280 L165,350 L140,340 L130,270 Z"/>
+                    <path class="muscle-group" data-muscle="lats" d="M255,195 L230,195 L225,280 L235,350 L260,340 L270,270 Z"/>
+                    
+                    <!-- Lower Back -->
+                    <path class="muscle-group" data-muscle="lower-back" d="M170,200 L230,200 L225,280 L235,350 L200,360 L165,350 L175,280 Z"/>
+                    
+                    <!-- Triceps -->
+                    <path class="muscle-group" data-muscle="triceps" d="M120,185 L145,190 L150,240 L145,280 L125,285 L110,270 L105,225 Z"/>
+                    <path class="muscle-group" data-muscle="triceps" d="M280,185 L255,190 L250,240 L255,280 L275,285 L290,270 L295,225 Z"/>
+                    
+                    <!-- Rear Forearms -->
+                    <path class="muscle-group" data-muscle="forearms" d="M110,285 L140,290 L145,340 L140,385 L120,390 L100,375 L95,330 Z"/>
+                    <path class="muscle-group" data-muscle="forearms" d="M290,285 L260,290 L255,340 L260,385 L280,390 L300,375 L305,330 Z"/>
+                    
+                    <!-- Glutes -->
+                    <path class="muscle-group" data-muscle="glutes" d="M150,355 L200,360 L250,355 L260,410 L230,435 L200,440 L170,435 L140,410 Z"/>
+                    
+                    <!-- Hamstrings -->
+                    <path class="muscle-group" data-muscle="hamstrings" d="M145,430 L175,440 L200,445 L195,510 L175,535 L150,530 L135,500 L130,460 Z"/>
+                    <path class="muscle-group" data-muscle="hamstrings" d="M255,430 L225,440 L200,445 L205,510 L225,535 L250,530 L265,500 L270,460 Z"/>
+                    
+                    <!-- Calves Back -->
+                    <path class="muscle-group" data-muscle="calves" d="M145,540 L175,545 L185,600 L175,660 L150,665 L130,645 L125,590 Z"/>
+                    <path class="muscle-group" data-muscle="calves" d="M255,540 L225,545 L215,600 L225,660 L250,665 L270,645 L275,590 Z"/>
+                </svg>
+            </div>
+
+            <!-- Exercise Animation Viewer -->
+            <div class="exercise-viewer" id="exercise-viewer">
+                <div class="exercise-title-display" id="exercise-title"></div>
+                <div class="exercise-animation" id="exercise-animation">
+                    <!-- Animation SVG will be inserted here -->
+                </div>
+                <div class="exercise-instructions" id="exercise-instructions">
+                    <!-- Instructions will be inserted here -->
+                </div>
+                
+                <!-- YouTube Video Player -->
+                <div class="youtube-player-section" id="youtube-player-section">
+                    <div class="youtube-section-title">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        Videoõpetus
+                    </div>
+                    <div class="youtube-player-container" id="youtube-player-container">
+                        <!-- YouTube iframe will be inserted here -->
+                    </div>
+                </div>
+                
+                <button class="back-to-muscle" id="back-to-muscle">
+                    ← Tagasi lihasvaatesse
+                </button>
+            </div>
+
+            <div class="muscle-legend" id="muscle-legend">
+                <span class="legend-item" data-muscle="neck">Kael</span>
+                <span class="legend-item" data-muscle="traps">Trapets</span>
+                <span class="legend-item" data-muscle="shoulders">Õlad</span>
+                <span class="legend-item" data-muscle="chest">Rind</span>
+                <span class="legend-item" data-muscle="upper-back">Ülaselg</span>
+                <span class="legend-item" data-muscle="lats">Seljalihas</span>
+                <span class="legend-item" data-muscle="lower-back">Alaselg</span>
+                <span class="legend-item" data-muscle="biceps">Biitseps</span>
+                <span class="legend-item" data-muscle="triceps">Triitseps</span>
+                <span class="legend-item" data-muscle="forearms">Küünarvars</span>
+                <span class="legend-item" data-muscle="abs">Kõhulihased</span>
+                <span class="legend-item" data-muscle="obliques">Külglihased</span>
+                <span class="legend-item" data-muscle="glutes">Tuharad</span>
+                <span class="legend-item" data-muscle="quads">Reie esikülg</span>
+                <span class="legend-item" data-muscle="hamstrings">Reie tagakülg</span>
+                <span class="legend-item" data-muscle="calves">Säär</span>
+            </div>
+        </div>
+
+        <div class="info-panel" id="info-panel">
+            <div class="empty-state">
+                <div class="empty-icon">🌿</div>
+                <div class="empty-text">
+                    Kliki lihasgrupile,<br>
+                    et näha üksikasjalikku infot<br>
+                    ja harjutuste soovitusi
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Age group information
+        const ageGroupInfo = {
+            "youth": {
+                name: "Youth (12-17)",
+                icon: "🌱",
+                title: "Youth Training Focus",
+                description: "Focus on bodyweight exercises, proper form, and building a foundation. Avoid heavy weights and high-impact exercises.",
+                guidelines: [
+                    "Prioritize bodyweight and light resistance exercises",
+                    "Focus on learning proper form and technique",
+                    "Avoid maximal lifts and heavy weights",
+                    "Include flexibility and mobility work"
+                ]
+            },
+            "young-adult": {
+                name: "Young Adult (18-35)",
+                icon: "💪",
+                title: "Peak Performance",
+                description: "Your body is at its peak for building strength and muscle. Full range of exercises available.",
+                guidelines: [
+                    "Progressive overload with compound movements",
+                    "Mix of strength, hypertrophy, and conditioning",
+                    "Include recovery and mobility work",
+                    "Challenge yourself with varied training"
+                ]
+            },
+            "adult": {
+                name: "Adult (36-55)",
+                icon: "🎯",
+                title: "Smart Training",
+                description: "Focus on joint health, balanced training, and injury prevention while maintaining strength.",
+                guidelines: [
+                    "Warm up thoroughly before training",
+                    "Balance pushing and pulling movements",
+                    "Include joint-friendly exercise variations",
+                    "Prioritize recovery and sleep"
+                ]
+            },
+            "senior": {
+                name: "Senior (55+)",
+                icon: "🌟",
+                title: "Active Longevity",
+                description: "Emphasis on mobility, balance, functional strength, and bone health. Low-impact exercises preferred.",
+                guidelines: [
+                    "Focus on functional movements for daily life",
+                    "Include balance and stability exercises",
+                    "Choose low-impact, joint-friendly options",
+                    "Consult with a healthcare provider before starting"
+                ]
+            }
+        };
+
+        // Age-specific exercise alternatives
+        const ageExerciseAlternatives = {
+            "youth": {
+                "Barbell Bench Press": { alt: "Push-Ups", reason: "Build foundation with bodyweight first" },
+                "Barbell Back Squats": { alt: "Bodyweight Squats", reason: "Master form before adding weight" },
+                "Deadlifts": { alt: "Romanian Deadlifts (light)", reason: "Learn hip hinge pattern safely" },
+                "Barbell Curls": { alt: "Resistance Band Curls", reason: "Lighter resistance for developing joints" },
+                "Skull Crushers": { alt: "Diamond Push-Ups", reason: "Bodyweight alternative for triceps" },
+                "Overhead Press": { alt: "Pike Push-Ups", reason: "Bodyweight shoulder strengthening" },
+                "Barbell Rows": { alt: "Inverted Rows", reason: "Bodyweight pulling exercise" },
+                "Hip Thrusts": { alt: "Glute Bridges", reason: "Bodyweight glute activation" },
+                "Close-Grip Bench Press": { alt: "Close-Grip Push-Ups", reason: "Bodyweight tricep focus" }
+            },
+            "young-adult": {
+                // Full exercises available - no alternatives needed
+            },
+            "adult": {
+                "Barbell Back Squats": { alt: "Goblet Squats", reason: "Joint-friendly alternative", optional: true },
+                "Deadlifts": { alt: "Trap Bar Deadlifts", reason: "Reduced lower back stress", optional: true },
+                "Skull Crushers": { alt: "Cable Tricep Extensions", reason: "Easier on elbows", optional: true },
+                "Barbell Bench Press": { alt: "Dumbbell Bench Press", reason: "Better shoulder mobility", optional: true }
+            },
+            "senior": {
+                "Barbell Bench Press": { alt: "Wall Push-Ups or Chest Press Machine", reason: "Safer, controlled movement" },
+                "Barbell Back Squats": { alt: "Chair Squats or Leg Press", reason: "Balance support, joint-friendly" },
+                "Deadlifts": { alt: "Cable Pull-Throughs", reason: "Low-impact hip hinge" },
+                "Overhead Press": { alt: "Seated Dumbbell Press (light)", reason: "Supported position, controlled" },
+                "Pull-Ups/Chin-Ups": { alt: "Lat Pulldown Machine", reason: "Assisted, controlled movement" },
+                "Dips": { alt: "Machine Dips or Tricep Pushdowns", reason: "Shoulder-friendly alternative" },
+                "Barbell Curls": { alt: "Seated Dumbbell Curls", reason: "Supported position" },
+                "Romanian Deadlifts": { alt: "Cable Pull-Throughs", reason: "Lower back friendly" },
+                "Barbell Rows": { alt: "Seated Cable Rows", reason: "Supported back position" },
+                "Hip Thrusts": { alt: "Glute Bridges (bodyweight)", reason: "No loading on spine" },
+                "Walking Lunges": { alt: "Stationary Lunges with Support", reason: "Better balance control" },
+                "Nordic Curls": { alt: "Lying Leg Curls", reason: "Controlled machine movement" },
+                "Jump Rope": { alt: "Stationary Bike", reason: "Low-impact cardio alternative" }
+            }
+        };
+
+        // Exercise suitability ratings by age group
+        const exerciseSuitability = {
+            "youth": {
+                "Push-Ups": "recommended",
+                "Bodyweight Squats": "recommended",
+                "Planks": "recommended",
+                "Pull-Ups/Chin-Ups": "recommended",
+                "Glute Bridges": "recommended",
+                "Inverted Rows": "recommended",
+                "Barbell Bench Press": "not-recommended",
+                "Barbell Back Squats": "caution",
+                "Deadlifts": "not-recommended",
+                "Skull Crushers": "not-recommended",
+                "default": "caution"
+            },
+            "young-adult": {
+                "default": "recommended"
+            },
+            "adult": {
+                "Push-Ups": "recommended",
+                "Planks": "recommended",
+                "Cable Flyes": "recommended",
+                "Face Pulls": "recommended",
+                "Barbell Back Squats": "caution",
+                "Deadlifts": "caution",
+                "default": "recommended"
+            },
+            "senior": {
+                "Planks": "recommended",
+                "Glute Bridges": "recommended",
+                "Seated Cable Rows": "recommended",
+                "Leg Press": "recommended",
+                "Lat Pulldowns": "recommended",
+                "Wall Push-Ups": "recommended",
+                "Chair Squats": "recommended",
+                "Barbell Bench Press": "not-recommended",
+                "Barbell Back Squats": "not-recommended",
+                "Deadlifts": "not-recommended",
+                "Nordic Curls": "not-recommended",
+                "Jump Rope": "caution",
+                "default": "caution"
+            }
+        };
+
+        // Current age group
+        let currentAgeGroup = 'young-adult';
+
+        // Exercise animation data
+        const exerciseAnimations = {
+            "Barbell Bench Press": {
+                instructions: [
+                    "Lie flat on bench with feet firmly planted on floor",
+                    "Grip barbell slightly wider than shoulder width",
+                    "Unrack bar and lower to mid-chest with control",
+                    "Press bar up until arms are fully extended",
+                    "Keep shoulder blades retracted throughout"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="80" y="180" width="240" height="20" rx="5"/>
+                    <rect class="exercise-bench" x="60" y="200" width="20" height="60" rx="3"/>
+                    <rect class="exercise-bench" x="320" y="200" width="20" height="60" rx="3"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <!-- Person lying down -->
+                    <ellipse class="muscle-highlight" cx="200" cy="155" rx="35" ry="20">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <circle class="exercise-figure" cx="280" cy="160" r="18"/>
+                    <line class="exercise-figure" x1="262" y1="160" x2="150" y2="165"/>
+                    <line class="exercise-figure" x1="270" y1="175" x2="310" y2="220"/>
+                    <line class="exercise-figure" x1="310" y1="220" x2="320" y2="260"/>
+                    
+                    <!-- Arms with barbell animation -->
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,-40;0,0" dur="2s" repeatCount="indefinite"/>
+                        <line class="exercise-figure" x1="190" y1="155" x2="180" y2="100"/>
+                        <line class="exercise-figure" x1="210" y1="155" x2="220" y2="100"/>
+                        <rect class="exercise-weight" x="100" y="95" width="200" height="12" rx="3"/>
+                        <rect class="exercise-weight" x="85" y="85" width="25" height="32" rx="4"/>
+                        <rect class="exercise-weight" x="290" y="85" width="25" height="32" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Incline Dumbbell Press": {
+                instructions: [
+                    "Set bench to 30-45 degree incline",
+                    "Hold dumbbells at shoulder level, palms facing forward",
+                    "Press dumbbells up and slightly inward",
+                    "Lower with control to starting position",
+                    "Focus on upper chest contraction"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <polygon class="exercise-bench" points="120,250 280,250 320,140 80,200"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="150" rx="30" ry="18">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <!-- Inclined person -->
+                    <circle class="exercise-figure" cx="260" cy="130" r="18"/>
+                    <line class="exercise-figure" x1="245" y1="140" x2="170" y2="190"/>
+                    <line class="exercise-figure" x1="170" y1="190" x2="140" y2="250"/>
+                    <line class="exercise-figure" x1="170" y1="190" x2="200" y2="250"/>
+                    
+                    <!-- Arms with dumbbells -->
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,-35;0,0" dur="2s" repeatCount="indefinite"/>
+                        <line class="exercise-figure" x1="210" y1="150" x2="180" y2="100"/>
+                        <line class="exercise-figure" x1="230" y1="145" x2="260" y2="95"/>
+                        <rect class="exercise-weight" x="165" y="85" width="30" height="18" rx="4"/>
+                        <rect class="exercise-weight" x="245" y="80" width="30" height="18" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Cable Flyes": {
+                instructions: [
+                    "Stand between cable stations with handles at shoulder height",
+                    "Step forward slightly with a staggered stance",
+                    "With slight bend in elbows, bring hands together in arc motion",
+                    "Squeeze chest at the center position",
+                    "Return slowly to starting position with control"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="30" y="40" width="15" height="220"/>
+                    <rect class="exercise-bench" x="355" y="40" width="15" height="220"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="120" rx="30" ry="22">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <!-- Standing person -->
+                    <circle class="exercise-figure" cx="200" cy="80" r="18"/>
+                    <line class="exercise-figure" x1="200" y1="98" x2="200" y2="170"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="175" y2="260"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="225" y2="260"/>
+                    
+                    <!-- Arms with cables -->
+                    <g>
+                        <line class="exercise-figure" stroke-dasharray="5,5" x1="45" y1="60" x2="140" y2="120">
+                            <animate attributeName="x2" values="140;190;140" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" stroke-dasharray="5,5" x1="355" y1="60" x2="260" y2="120">
+                            <animate attributeName="x2" values="260;210;260" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="110" x2="140" y2="120">
+                            <animate attributeName="x2" values="140;190;140" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="110" x2="260" y2="120">
+                            <animate attributeName="x2" values="260;210;260" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                    </g>
+                </svg>`
+            },
+            "Dips": {
+                instructions: [
+                    "Grip parallel bars and lift yourself up",
+                    "Lean slightly forward to target chest",
+                    "Lower body until upper arms are parallel to floor",
+                    "Push back up to starting position",
+                    "Keep elbows tucked, not flared"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="100" y="100" width="15" height="160"/>
+                    <rect class="exercise-bench" x="285" y="100" width="15" height="160"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="130" rx="28" ry="20">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,40;0,0" dur="2s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="70" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="88" x2="200" y2="160"/>
+                        <line class="exercise-figure" x1="200" y1="160" x2="180" y2="220"/>
+                        <line class="exercise-figure" x1="200" y1="160" x2="220" y2="220"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="115" y2="100"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="285" y2="100"/>
+                    </g>
+                </svg>`
+            },
+            "Push-Ups": {
+                instructions: [
+                    "Start in plank position with hands slightly wider than shoulders",
+                    "Keep body in a straight line from head to heels",
+                    "Lower chest toward ground by bending elbows",
+                    "Push back up to starting position",
+                    "Maintain core engagement throughout"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="220" x2="380" y2="220"/>
+                    
+                    <ellipse class="muscle-highlight" cx="180" cy="160" rx="25" ry="15">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,30;0,0" dur="2s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="100" cy="150" r="15"/>
+                        <line class="exercise-figure" x1="115" y1="150" x2="280" y2="165"/>
+                        <line class="exercise-figure" x1="280" y1="165" x2="320" y2="220"/>
+                        <line class="exercise-figure" x1="150" y1="155" x2="140" y2="220"/>
+                        <line class="exercise-figure" x1="190" y1="158" x2="180" y2="220"/>
+                    </g>
+                </svg>`
+            },
+            "Overhead Press": {
+                instructions: [
+                    "Stand with feet shoulder-width apart",
+                    "Hold barbell at shoulder level, palms facing forward",
+                    "Press bar straight up overhead",
+                    "Lock out arms at the top",
+                    "Lower with control back to shoulders"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="95" rx="35" ry="20">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <circle class="exercise-figure" cx="200" cy="70" r="18"/>
+                    <line class="exercise-figure" x1="200" y1="88" x2="200" y2="170"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="170" y2="260"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="230" y2="260"/>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,60;0,0;0,60" dur="2s" repeatCount="indefinite"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="150" y2="50"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="250" y2="50"/>
+                        <rect class="exercise-weight" x="90" y="42" width="220" height="12" rx="3"/>
+                        <rect class="exercise-weight" x="75" y="32" width="25" height="32" rx="4"/>
+                        <rect class="exercise-weight" x="300" y="32" width="25" height="32" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Lateral Raises": {
+                instructions: [
+                    "Stand with dumbbells at your sides",
+                    "Keep slight bend in elbows throughout",
+                    "Raise arms out to sides until parallel to floor",
+                    "Lead with your elbows, not hands",
+                    "Lower slowly with control"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="155" cy="100" rx="20" ry="15">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="245" cy="100" rx="20" ry="15">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <circle class="exercise-figure" cx="200" cy="70" r="18"/>
+                    <line class="exercise-figure" x1="200" y1="88" x2="200" y2="170"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="170" y2="260"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="230" y2="260"/>
+                    
+                    <g>
+                        <line class="exercise-figure" x1="200" y1="100" x2="150" y2="130">
+                            <animate attributeName="x2" values="150;80;150" dur="2s" repeatCount="indefinite"/>
+                            <animate attributeName="y2" values="130;100;130" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="100" x2="250" y2="130">
+                            <animate attributeName="x2" values="250;320;250" dur="2s" repeatCount="indefinite"/>
+                            <animate attributeName="y2" values="130;100;130" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <rect class="exercise-weight" x="135" y="125" width="25" height="15" rx="3">
+                            <animate attributeName="x" values="135;65;135" dur="2s" repeatCount="indefinite"/>
+                            <animate attributeName="y" values="125;95;125" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                        <rect class="exercise-weight" x="240" y="125" width="25" height="15" rx="3">
+                            <animate attributeName="x" values="240;310;240" dur="2s" repeatCount="indefinite"/>
+                            <animate attributeName="y" values="125;95;125" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                    </g>
+                </svg>`
+            },
+            "Barbell Curls": {
+                instructions: [
+                    "Stand with feet shoulder-width apart",
+                    "Hold barbell with underhand grip at arm's length",
+                    "Curl weight up toward shoulders",
+                    "Keep elbows pinned to your sides",
+                    "Lower with control, fully extending arms"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="155" cy="130" rx="15" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="245" cy="130" rx="15" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <circle class="exercise-figure" cx="200" cy="70" r="18"/>
+                    <line class="exercise-figure" x1="200" y1="88" x2="200" y2="170"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="170" y2="260"/>
+                    <line class="exercise-figure" x1="200" y1="170" x2="230" y2="260"/>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="rotate" values="0 200 110;-70 200 110;0 200 110" dur="2s" repeatCount="indefinite"/>
+                        <line class="exercise-figure" x1="165" y1="110" x2="165" y2="170"/>
+                        <line class="exercise-figure" x1="235" y1="110" x2="235" y2="170"/>
+                        <rect class="exercise-weight" x="120" y="165" width="160" height="12" rx="3"/>
+                        <rect class="exercise-weight" x="105" y="155" width="22" height="32" rx="4"/>
+                        <rect class="exercise-weight" x="273" y="155" width="22" height="32" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Barbell Back Squats": {
+                instructions: [
+                    "Position bar on upper back, not neck",
+                    "Feet shoulder-width apart, toes slightly out",
+                    "Descend by pushing hips back and bending knees",
+                    "Go as deep as mobility allows",
+                    "Drive through heels to stand back up"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="180" cy="190" rx="20" ry="35">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="220" cy="190" rx="20" ry="35">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,50;0,0" dur="2.5s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="60" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="78" x2="200" y2="150"/>
+                        <line class="exercise-figure" x1="200" y1="150" x2="165" y2="200">
+                            <animate attributeName="y2" values="200;175;200" dur="2.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="150" x2="235" y2="200">
+                            <animate attributeName="y2" values="200;175;200" dur="2.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="165" y1="200" x2="160" y2="260">
+                            <animate attributeName="y1" values="200;175;200" dur="2.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="235" y1="200" x2="240" y2="260">
+                            <animate attributeName="y1" values="200;175;200" dur="2.5s" repeatCount="indefinite"/>
+                        </line>
+                        <!-- Barbell on back -->
+                        <rect class="exercise-weight" x="100" y="62" width="200" height="10" rx="3"/>
+                        <rect class="exercise-weight" x="85" y="52" width="22" height="30" rx="4"/>
+                        <rect class="exercise-weight" x="293" y="52" width="22" height="30" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Romanian Deadlifts": {
+                instructions: [
+                    "Stand with barbell at hip level",
+                    "Push hips back while keeping legs nearly straight",
+                    "Lower bar along thighs until you feel hamstring stretch",
+                    "Keep back flat throughout movement",
+                    "Drive hips forward to return to standing"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="175" cy="175" rx="18" ry="35">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="225" cy="175" rx="18" ry="35">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="rotate" values="0 200 260;45 200 260;0 200 260" dur="2.5s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="60" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="78" x2="200" y2="150"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="170" y2="150"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="230" y2="150"/>
+                        <line class="exercise-figure" x1="200" y1="150" x2="175" y2="260"/>
+                        <line class="exercise-figure" x1="200" y1="150" x2="225" y2="260"/>
+                        <rect class="exercise-weight" x="120" y="145" width="160" height="10" rx="3"/>
+                        <rect class="exercise-weight" x="105" y="135" width="22" height="30" rx="4"/>
+                        <rect class="exercise-weight" x="273" y="135" width="22" height="30" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Pull-Ups/Chin-Ups": {
+                instructions: [
+                    "Hang from bar with arms fully extended",
+                    "Pull yourself up until chin is over bar",
+                    "Lead with chest, squeeze shoulder blades",
+                    "Lower with control to full extension",
+                    "Avoid swinging or using momentum"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="100" y="30" width="200" height="12" rx="4"/>
+                    <rect class="exercise-bench" x="90" y="30" width="15" height="60"/>
+                    <rect class="exercise-bench" x="295" y="30" width="15" height="60"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="130" rx="40" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,60;0,0;0,60" dur="2s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="70" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="88" x2="200" y2="170"/>
+                        <line class="exercise-figure" x1="200" y1="170" x2="175" y2="240"/>
+                        <line class="exercise-figure" x1="200" y1="170" x2="225" y2="240"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="140" y2="42"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="260" y2="42"/>
+                    </g>
+                </svg>`
+            },
+            "Hip Thrusts": {
+                instructions: [
+                    "Sit with upper back against bench",
+                    "Roll barbell over hips, feet flat on floor",
+                    "Drive through heels to lift hips",
+                    "Squeeze glutes hard at the top",
+                    "Lower with control and repeat"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="40" y="140" width="100" height="60" rx="5"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="170" rx="35" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <circle class="exercise-figure" cx="80" cy="120" r="16"/>
+                        <line class="exercise-figure" x1="90" y1="135" x2="140" y2="145"/>
+                        <line class="exercise-figure" x1="140" y1="145" x2="200" y2="170">
+                            <animate attributeName="y2" values="170;130;170" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="170" x2="260" y2="200">
+                            <animate attributeName="y1" values="170;130;170" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="260" y1="200" x2="280" y2="260"/>
+                        <line class="exercise-figure" x1="200" y1="170" x2="320" y2="200">
+                            <animate attributeName="y1" values="170;130;170" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="320" y1="200" x2="340" y2="260"/>
+                        
+                        <rect class="exercise-weight" x="160" y="162" width="80" height="12" rx="3">
+                            <animate attributeName="y" values="162;122;162" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                        <rect class="exercise-weight" x="145" y="155" width="20" height="26" rx="3">
+                            <animate attributeName="y" values="155;115;155" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                        <rect class="exercise-weight" x="235" y="155" width="20" height="26" rx="3">
+                            <animate attributeName="y" values="155;115;155" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                    </g>
+                </svg>`
+            },
+            "Standing Calf Raises": {
+                instructions: [
+                    "Stand on raised platform with heels hanging off",
+                    "Hold weight on shoulders or use machine",
+                    "Lower heels below platform level for full stretch",
+                    "Rise up onto toes as high as possible",
+                    "Pause at top and squeeze calves"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="150" y="230" width="100" height="30" rx="3"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="185" cy="210" rx="12" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="215" cy="210" rx="12" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0;0,-25;0,0" dur="1.5s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="60" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="78" x2="200" y2="160"/>
+                        <line class="exercise-figure" x1="200" y1="160" x2="185" y2="230"/>
+                        <line class="exercise-figure" x1="200" y1="160" x2="215" y2="230"/>
+                        <rect class="exercise-weight" x="130" y="55" width="140" height="10" rx="3"/>
+                    </g>
+                </svg>`
+            },
+            "Deadlifts": {
+                instructions: [
+                    "Stand with feet hip-width apart, bar over mid-foot",
+                    "Hinge at hips and grip bar outside knees",
+                    "Keep back flat, chest up, core braced",
+                    "Drive through floor to stand up straight",
+                    "Lower by pushing hips back first"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="140" rx="35" ry="40">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <g>
+                        <animateTransform attributeName="transform" type="rotate" values="60 200 260;0 200 260;60 200 260" dur="2.5s" repeatCount="indefinite"/>
+                        <circle class="exercise-figure" cx="200" cy="50" r="18"/>
+                        <line class="exercise-figure" x1="200" y1="68" x2="200" y2="150"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="165" y2="170"/>
+                        <line class="exercise-figure" x1="200" y1="100" x2="235" y2="170"/>
+                        <line class="exercise-figure" x1="200" y1="150" x2="175" y2="260"/>
+                        <line class="exercise-figure" x1="200" y1="150" x2="225" y2="260"/>
+                        <rect class="exercise-weight" x="110" y="165" width="180" height="10" rx="3"/>
+                        <rect class="exercise-weight" x="95" y="155" width="22" height="30" rx="4"/>
+                        <rect class="exercise-weight" x="283" y="155" width="22" height="30" rx="4"/>
+                    </g>
+                </svg>`
+            },
+            "Planks": {
+                instructions: [
+                    "Start in forearm plank position",
+                    "Keep body in straight line from head to heels",
+                    "Engage core by pulling belly button to spine",
+                    "Don't let hips sag or pike up",
+                    "Hold position, breathing steadily"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <line class="exercise-floor" x1="20" y1="220" x2="380" y2="220"/>
+                    
+                    <ellipse class="muscle-highlight" cx="200" cy="165" rx="45" ry="18">
+                        <animate attributeName="opacity" values="0.4;0.6;0.4" dur="3s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <circle class="exercise-figure" cx="100" cy="160" r="15"/>
+                    <line class="exercise-figure" x1="115" y1="160" x2="300" y2="170"/>
+                    <line class="exercise-figure" x1="300" y1="170" x2="330" y2="220"/>
+                    <line class="exercise-figure" x1="120" y1="165" x2="110" y2="220"/>
+                    <line class="exercise-figure" x1="145" y1="167" x2="140" y2="220"/>
+                </svg>`
+            },
+            "Tricep Pushdowns": {
+                instructions: [
+                    "Stand facing cable machine with rope or bar attachment",
+                    "Keep elbows pinned to sides throughout",
+                    "Push weight down until arms are fully extended",
+                    "Squeeze triceps at bottom",
+                    "Return with control, don't let weight pull you up"
+                ],
+                svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <rect class="exercise-bench" x="180" y="20" width="40" height="80"/>
+                    <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                    
+                    <ellipse class="muscle-highlight" cx="165" cy="120" rx="12" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse class="muscle-highlight" cx="235" cy="120" rx="12" ry="25">
+                        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="1.5s" repeatCount="indefinite"/>
+                    </ellipse>
+                    
+                    <circle class="exercise-figure" cx="200" cy="90" r="18"/>
+                    <line class="exercise-figure" x1="200" y1="108" x2="200" y2="180"/>
+                    <line class="exercise-figure" x1="200" y1="180" x2="175" y2="260"/>
+                    <line class="exercise-figure" x1="200" y1="180" x2="225" y2="260"/>
+                    
+                    <g>
+                        <line class="exercise-figure" stroke-dasharray="4,4" x1="200" y1="100" x2="200" y2="130">
+                            <animate attributeName="y2" values="130;180;130" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="115" x2="165" y2="130">
+                            <animate attributeName="y2" values="130;180;130" dur="1.5s" repeatCount="indefinite"/>
+                            <animate attributeName="x2" values="165;175;165" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line class="exercise-figure" x1="200" y1="115" x2="235" y2="130">
+                            <animate attributeName="y2" values="130;180;130" dur="1.5s" repeatCount="indefinite"/>
+                            <animate attributeName="x2" values="235;225;235" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                        <rect class="exercise-weight" x="155" y="125" width="90" height="10" rx="3">
+                            <animate attributeName="y" values="125;175;125" dur="1.5s" repeatCount="indefinite"/>
+                        </rect>
+                    </g>
+                </svg>`
+            }
+        };
+
+        // Default animation for exercises without specific animation
+        const defaultAnimation = {
+            instructions: [
+                "Maintain proper form throughout the movement",
+                "Control the weight - don't use momentum",
+                "Focus on the mind-muscle connection",
+                "Breathe out during exertion, in during release",
+                "Start with lighter weight to master the technique"
+            ],
+            svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <line class="exercise-floor" x1="20" y1="260" x2="380" y2="260"/>
+                
+                <circle class="exercise-figure" cx="200" cy="80" r="20"/>
+                <line class="exercise-figure" x1="200" y1="100" x2="200" y2="180"/>
+                <line class="exercise-figure" x1="200" y1="180" x2="165" y2="260"/>
+                <line class="exercise-figure" x1="200" y1="180" x2="235" y2="260"/>
+                <line class="exercise-figure" x1="200" y1="120" x2="150" y2="150">
+                    <animate attributeName="y2" values="150;120;150" dur="1.5s" repeatCount="indefinite"/>
+                </line>
+                <line class="exercise-figure" x1="200" y1="120" x2="250" y2="150">
+                    <animate attributeName="y2" values="150;120;150" dur="1.5s" repeatCount="indefinite"/>
+                </line>
+                
+                <text x="200" y="290" text-anchor="middle" fill="#606070" font-size="12" font-family="Space Mono">Exercise Animation</text>
+            </svg>`
+        };
+
+        // Muscle data
+        const muscleData = {
+            neck: {
+                name: "Neck",
+                latin: "Sternocleidomastoid & Trapezius (Upper)",
+                icon: "🦴",
+                description: "The neck muscles support and move the head, playing a crucial role in posture and head stability. Strong neck muscles help prevent injuries and improve athletic performance.",
+                function: "Head flexion, extension, rotation, and lateral flexion. Supports the weight of the head and maintains proper posture.",
+                exercises: [
+                    { name: "Neck Curls", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=5rvkCJ9m0W0" },
+                    { name: "Neck Extensions", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=5Lb7zMK3r4U" },
+                    { name: "Neck Lateral Flexion", details: "3 sets × 12-15 each side", type: "Isolation", video: "https://www.youtube.com/watch?v=_WoCBLiNEpE" },
+                    { name: "Neck Harness Work", details: "3 sets × 15-20 reps", type: "Weighted", video: "https://www.youtube.com/watch?v=P2-ai4sNAvU" }
+                ],
+                tips: [
+                    "Start with light resistance and progress slowly",
+                    "Never jerk or use momentum during neck exercises",
+                    "Include neck stretches in your routine",
+                    "Train neck 2-3 times per week for best results"
+                ]
+            },
+            traps: {
+                name: "Trapezius",
+                latin: "Musculus Trapezius",
+                icon: "🔷",
+                description: "The trapezius is a large triangular muscle extending from the skull to the lower thoracic vertebrae and laterally to the spine of the scapula. It's divided into upper, middle, and lower portions.",
+                function: "Elevates, retracts, and rotates the scapula. Supports posture and stabilizes the shoulder girdle.",
+                exercises: [
+                    { name: "Barbell Shrugs", details: "4 sets × 12-15 reps", type: "Compound", video: "https://www.youtube.com/watch?v=JatJyKQhjX4" },
+                    { name: "Dumbbell Shrugs", details: "4 sets × 12-15 reps", type: "Compound", video: "https://www.youtube.com/watch?v=g6qbq4Lf1FI" },
+                    { name: "Face Pulls", details: "4 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=ljgqer1ZpXg" },
+                    { name: "Farmer's Walks", details: "3 sets × 40-60 sec", type: "Functional", video: "https://www.youtube.com/watch?v=VBobkldqqvk" }
+                ],
+                tips: [
+                    "Hold the contraction at the top for 2 seconds",
+                    "Don't roll shoulders - lift straight up and down",
+                    "Use straps for heavier weights to focus on traps",
+                    "Face pulls target the middle and lower traps effectively"
+                ]
+            },
+            shoulders: {
+                name: "Deltoids",
+                latin: "Musculus Deltoideus",
+                icon: "💪",
+                description: "The deltoids consist of three heads: anterior (front), lateral (side), and posterior (rear). Together they create the rounded shoulder appearance and are essential for arm movement.",
+                function: "Shoulder abduction, flexion, extension, and rotation. Stabilizes the shoulder joint during arm movements.",
+                exercises: [
+                    { name: "Overhead Press", details: "4 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=03p2g6mYunk" },
+                    { name: "Lateral Raises", details: "4 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=KPf9LBE3wHs" },
+                    { name: "Front Raises", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=SP2_7u-DiJw" },
+                    { name: "Reverse Pec Deck", details: "4 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=R63UajjKfnM" },
+                    { name: "Arnold Press", details: "3 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=7a57Gvlv_5Q" }
+                ],
+                tips: [
+                    "Train all three heads for balanced development",
+                    "Rear delts often need extra attention",
+                    "Control the weight - avoid swinging",
+                    "Warm up shoulders thoroughly before heavy pressing"
+                ]
+            },
+            chest: {
+                name: "Pectoralis Major",
+                latin: "Musculus Pectoralis Major",
+                icon: "🫁",
+                description: "The pectoralis major is a large fan-shaped muscle covering the upper chest. It has clavicular (upper) and sternal (lower) portions, both important for pushing movements and arm adduction.",
+                function: "Shoulder flexion, horizontal adduction, and internal rotation. Primary muscle for pushing movements.",
+                exercises: [
+                    { name: "Barbell Bench Press", details: "4 sets × 6-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=DZP944OkfyQ" },
+                    { name: "Incline Dumbbell Press", details: "4 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=cRconFeJ68g" },
+                    { name: "Cable Flyes", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=ETtXO4FW1EU" },
+                    { name: "Dips", details: "3 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=uBgrmiPo6tE" },
+                    { name: "Push-Ups", details: "3 sets to failure", type: "Bodyweight", video: "https://www.youtube.com/watch?v=kWdl3FMQhBk" }
+                ],
+                tips: [
+                    "Retract shoulder blades and arch slightly on bench",
+                    "Use full range of motion for maximum stretch",
+                    "Incline work emphasizes upper chest",
+                    "Vary grip width to target different areas"
+                ]
+            },
+            "upper-back": {
+                name: "Upper Back",
+                latin: "Rhomboids & Mid Trapezius",
+                icon: "🔙",
+                description: "The upper back includes the rhomboids (major and minor) and mid-trapezius. These muscles are crucial for scapular retraction, posture, and overall back thickness.",
+                function: "Scapular retraction and downward rotation. Essential for pulling movements and maintaining upright posture.",
+                exercises: [
+                    { name: "Barbell Rows", details: "4 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=XiP47JjL8r8" },
+                    { name: "Seated Cable Rows", details: "4 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=xQNrFHEMhI4" },
+                    { name: "Face Pulls", details: "4 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=ljgqer1ZpXg" },
+                    { name: "Chest-Supported Rows", details: "3 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=9zkP4Cd_cz0" }
+                ],
+                tips: [
+                    "Squeeze shoulder blades together at peak contraction",
+                    "Avoid using momentum - control the movement",
+                    "Focus on pulling with elbows, not hands",
+                    "Maintain neutral spine throughout"
+                ]
+            },
+            lats: {
+                name: "Latissimus Dorsi",
+                latin: "Musculus Latissimus Dorsi",
+                icon: "🦅",
+                description: "The latissimus dorsi is the largest muscle in the back, creating the iconic V-taper appearance. It originates from the lower spine and inserts into the upper arm.",
+                function: "Shoulder extension, adduction, and internal rotation. Primary muscle for pulling movements toward the body.",
+                exercises: [
+                    { name: "Pull-Ups/Chin-Ups", details: "4 sets × 6-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=nHRrW_JSru8" },
+                    { name: "Lat Pulldowns", details: "4 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=6MLs17iyK9I" },
+                    { name: "Single-Arm Rows", details: "3 sets × 10-12 each", type: "Compound", video: "https://www.youtube.com/watch?v=3pToT5_DUiY" },
+                    { name: "Straight-Arm Pulldowns", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=bZkRKHsZPOU" },
+                    { name: "Meadows Rows", details: "3 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=bgq_N4xYhzI" }
+                ],
+                tips: [
+                    "Initiate pulling movements by depressing the scapula",
+                    "Use a variety of grip widths and angles",
+                    "Control the eccentric for maximum tension",
+                    "Mind-muscle connection is key for lat development"
+                ]
+            },
+            "lower-back": {
+                name: "Erector Spinae",
+                latin: "Musculus Erector Spinae",
+                icon: "🏗️",
+                description: "The erector spinae is a group of muscles running along the spine. It consists of the iliocostalis, longissimus, and spinalis muscles, essential for spinal extension and stability.",
+                function: "Spinal extension, lateral flexion, and maintaining upright posture. Core stability during all movements.",
+                exercises: [
+                    { name: "Deadlifts", details: "4 sets × 5-8 reps", type: "Compound", video: "https://www.youtube.com/watch?v=CnXeBsXtdTw" },
+                    { name: "Romanian Deadlifts", details: "3 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=IWygEz3U4UE" },
+                    { name: "Back Extensions", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=ph3pddpKzzw" },
+                    { name: "Good Mornings", details: "3 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=yfE4IFhfEmY" },
+                    { name: "Bird Dogs", details: "3 sets × 10 each side", type: "Stability", video: "https://www.youtube.com/watch?v=JM9MLYqMLjs" }
+                ],
+                tips: [
+                    "Never round your lower back under load",
+                    "Brace your core before lifting",
+                    "Progress slowly to avoid injury",
+                    "Balance lower back work with ab training"
+                ]
+            },
+            biceps: {
+                name: "Biceps Brachii",
+                latin: "Musculus Biceps Brachii",
+                icon: "💪",
+                description: "The biceps brachii has two heads (long and short) and is the primary elbow flexor. It also supinates the forearm and assists in shoulder flexion.",
+                function: "Elbow flexion, forearm supination, and shoulder flexion. Key for pulling and curling movements.",
+                exercises: [
+                    { name: "Barbell Curls", details: "4 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=8obJ2VTaB28" },
+                    { name: "Incline Dumbbell Curls", details: "3 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=FM7725AeXPA" },
+                    { name: "Hammer Curls", details: "3 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=EWWKFb0q0Uc" },
+                    { name: "Preacher Curls", details: "3 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=2hmQRh6ZF4o" },
+                    { name: "Concentration Curls", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=VcBhLQ2Sh8k" }
+                ],
+                tips: [
+                    "Keep elbows stationary during curls",
+                    "Control the negative portion for growth",
+                    "Vary grip positions for complete development",
+                    "Don't ego lift - use proper form"
+                ]
+            },
+            triceps: {
+                name: "Triceps Brachii",
+                latin: "Musculus Triceps Brachii",
+                icon: "🦾",
+                description: "The triceps brachii has three heads (long, lateral, and medial) and makes up about two-thirds of upper arm mass. It's the primary elbow extensor.",
+                function: "Elbow extension and assists in shoulder extension. Essential for pushing movements and arm lockout.",
+                exercises: [
+                    { name: "Close-Grip Bench Press", details: "4 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=UYJsFzqdgK4" },
+                    { name: "Skull Crushers", details: "3 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=XccC-K4jBag" },
+                    { name: "Tricep Pushdowns", details: "4 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=ztYif5SDuT4" },
+                    { name: "Overhead Extensions", details: "3 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=-X5il2vPwqU" },
+                    { name: "Diamond Push-Ups", details: "3 sets to failure", type: "Bodyweight", video: "https://www.youtube.com/watch?v=kWdl3FMQhBk" }
+                ],
+                tips: [
+                    "Include overhead work for long head development",
+                    "Full lockout engages the lateral head",
+                    "Vary angles to hit all three heads",
+                    "Don't flare elbows excessively"
+                ]
+            },
+            forearms: {
+                name: "Forearms",
+                latin: "Antebrachium",
+                icon: "🤛",
+                description: "The forearm contains multiple muscles including flexors, extensors, and the brachioradialis. These muscles control wrist and finger movements and grip strength.",
+                function: "Wrist flexion/extension, finger movements, and grip strength. Essential for holding and manipulating objects.",
+                exercises: [
+                    { name: "Wrist Curls", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=1dWacBf0q1U" },
+                    { name: "Reverse Wrist Curls", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=1dWacBf0q1U" },
+                    { name: "Farmer's Walks", details: "3 sets × 40-60 sec", type: "Functional", video: "https://www.youtube.com/watch?v=VBobkldqqvk" },
+                    { name: "Dead Hangs", details: "3 sets to failure", type: "Isometric", video: "https://www.youtube.com/watch?v=8YV3X7p6oA4" },
+                    { name: "Plate Pinches", details: "3 sets × 30-60 sec", type: "Isometric", video: "https://www.youtube.com/watch?v=9a1vavI5xK0" }
+                ],
+                tips: [
+                    "Train forearms 2-3 times per week",
+                    "Use full range of motion in wrist exercises",
+                    "Grip training improves overall strength",
+                    "Don't neglect extensors - balance is key"
+                ]
+            },
+            abs: {
+                name: "Rectus Abdominis",
+                latin: "Musculus Rectus Abdominis",
+                icon: "🎯",
+                description: "The rectus abdominis runs vertically along the front of the abdomen, creating the 'six-pack' appearance. It's crucial for trunk flexion and core stability.",
+                function: "Trunk flexion, pelvic tilt, and compressing abdominal contents. Stabilizes the spine during movement.",
+                exercises: [
+                    { name: "Hanging Leg Raises", details: "4 sets × 10-15 reps", type: "Compound", video: "https://www.youtube.com/watch?v=Pr1UHUxI3bg" },
+                    { name: "Cable Crunches", details: "4 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=6n0tL0rD9Yc" },
+                    { name: "Ab Wheel Rollouts", details: "3 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=9qQJ3A8X-1Q" },
+                    { name: "Planks", details: "3 sets × 30-60 sec", type: "Isometric", video: "https://www.youtube.com/watch?v=9qQJ3A8X-1Q" },
+                    { name: "Reverse Crunches", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=HyB22yo5cnU" }
+                ],
+                tips: [
+                    "Abs are made in the kitchen - diet matters most",
+                    "Train abs with resistance for development",
+                    "Focus on the contraction, not just reps",
+                    "Include anti-rotation and stability work"
+                ]
+            },
+            obliques: {
+                name: "Obliques",
+                latin: "Obliquus Externus & Internus Abdominis",
+                icon: "↗️",
+                description: "The obliques consist of external and internal layers on each side of the abdomen. They're essential for rotational movements and lateral flexion.",
+                function: "Trunk rotation, lateral flexion, and assisting in trunk flexion. Stabilizes the core during asymmetric movements.",
+                exercises: [
+                    { name: "Russian Twists", details: "3 sets × 20 reps", type: "Compound", video: "https://www.youtube.com/watch?v=D0dg6M78faA" },
+                    { name: "Woodchoppers", details: "3 sets × 12-15 each side", type: "Compound", video: "https://www.youtube.com/watch?v=pUvdJ-D9AJE" },
+                    { name: "Side Planks", details: "3 sets × 30-45 sec each", type: "Isometric", video: "https://www.youtube.com/watch?v=2B0o1r7wQxg" },
+                    { name: "Hanging Oblique Raises", details: "3 sets × 10-12 each", type: "Compound", video: "https://www.youtube.com/watch?v=5qR0-3jI2iQ" },
+                    { name: "Pallof Press", details: "3 sets × 10-12 each side", type: "Anti-Rotation", video: "https://www.youtube.com/watch?v=2B0o1r7wQxg" }
+                ],
+                tips: [
+                    "Avoid excessive heavy side bends (can thicken waist)",
+                    "Anti-rotation exercises are highly effective",
+                    "Control the rotation - don't use momentum",
+                    "Include oblique work 2-3 times per week"
+                ]
+            },
+            glutes: {
+                name: "Gluteus Maximus",
+                latin: "Musculus Gluteus Maximus",
+                icon: "🍑",
+                description: "The gluteus maximus is the largest muscle in the body, forming the shape of the buttocks. It's the primary hip extensor and crucial for powerful lower body movements.",
+                function: "Hip extension, external rotation, and abduction. Essential for running, jumping, and maintaining upright posture.",
+                exercises: [
+                    { name: "Hip Thrusts", details: "4 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=3p4G3LKTfNU" },
+                    { name: "Barbell Squats", details: "4 sets × 6-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=QKKZ9AGYTi4" },
+                    { name: "Romanian Deadlifts", details: "3 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=IWygEz3U4UE" },
+                    { name: "Bulgarian Split Squats", details: "3 sets × 10-12 each", type: "Compound", video: "https://www.youtube.com/watch?v=2C-uNgq5Ods" },
+                    { name: "Glute Bridges", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=M3hk4uoa9Hc" }
+                ],
+                tips: [
+                    "Squeeze glutes hard at the top of each rep",
+                    "Hip thrusts provide optimal glute activation",
+                    "Mind-muscle connection is crucial",
+                    "Include both bilateral and unilateral work"
+                ]
+            },
+            quads: {
+                name: "Quadriceps",
+                latin: "Musculus Quadriceps Femoris",
+                icon: "🦵",
+                description: "The quadriceps is a group of four muscles on the front of the thigh: rectus femoris, vastus lateralis, vastus medialis, and vastus intermedius. They're the primary knee extensors.",
+                function: "Knee extension and hip flexion (rectus femoris). Essential for walking, running, jumping, and squatting.",
+                exercises: [
+                    { name: "Barbell Back Squats", details: "4 sets × 6-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=bEv6CCg2BC8" },
+                    { name: "Front Squats", details: "4 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=uxpMV6tGvMs" },
+                    { name: "Leg Press", details: "4 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=3xiiJGVDO-s" },
+                    { name: "Leg Extensions", details: "3 sets × 12-15 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=Yyv4k2D74oa" },
+                    { name: "Walking Lunges", details: "3 sets × 12-15 each leg", type: "Compound", video: "https://www.youtube.com/watch?v=L8fvypLr6Nk" }
+                ],
+                tips: [
+                    "Squat depth matters - go as deep as mobility allows",
+                    "Keep knees tracking over toes",
+                    "Front squats emphasize quads more than back squats",
+                    "Don't neglect the VMO (teardrop muscle)"
+                ]
+            },
+            hamstrings: {
+                name: "Hamstrings",
+                latin: "Biceps Femoris, Semitendinosus, Semimembranosus",
+                icon: "🦿",
+                description: "The hamstrings are three muscles on the back of the thigh. They're crucial for hip extension and knee flexion, often undertrained compared to quadriceps.",
+                function: "Knee flexion and hip extension. Essential for running, jumping, and decelerating movements.",
+                exercises: [
+                    { name: "Romanian Deadlifts", details: "4 sets × 8-10 reps", type: "Compound", video: "https://www.youtube.com/watch?v=IWygEz3U4UE" },
+                    { name: "Lying Leg Curls", details: "4 sets × 10-12 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=1Tq3QdYUuHs" },
+                    { name: "Nordic Curls", details: "3 sets × 6-10 reps", type: "Eccentric", video: "https://www.youtube.com/watch?v=bo7qL-PByqM" },
+                    { name: "Good Mornings", details: "3 sets × 10-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=yfE4IFhfEmY" },
+                    { name: "Glute-Ham Raises", details: "3 sets × 8-12 reps", type: "Compound", video: "https://www.youtube.com/watch?v=1r4qM7iGbtg" }
+                ],
+                tips: [
+                    "Include both hip-hinge and knee flexion exercises",
+                    "Eccentric training (Nordics) builds strength and prevents injury",
+                    "Keep hamstring-to-quad strength ratio balanced",
+                    "Stretch regularly to maintain flexibility"
+                ]
+            },
+            calves: {
+                name: "Calves",
+                latin: "Gastrocnemius & Soleus",
+                icon: "🦶",
+                description: "The calf consists of the gastrocnemius (upper, two-headed) and soleus (lower, flat) muscles. They're responsible for ankle plantarflexion and are notoriously difficult to grow.",
+                function: "Ankle plantarflexion (pointing toes down). Essential for walking, running, jumping, and balance.",
+                exercises: [
+                    { name: "Standing Calf Raises", details: "4 sets × 12-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=-qsRtp_PbVM" },
+                    { name: "Seated Calf Raises", details: "4 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=EMHiGVqBpOA" },
+                    { name: "Donkey Calf Raises", details: "3 sets × 15-20 reps", type: "Isolation", video: "https://www.youtube.com/watch?v=7H2jP5ADlTg" },
+                    { name: "Single-Leg Calf Raises", details: "3 sets × 12-15 each", type: "Isolation", video: "https://www.youtube.com/watch?v=9QJ3P7B3Z2w" },
+                    { name: "Jump Rope", details: "5-10 minutes", type: "Cardio", video: "https://www.youtube.com/watch?v=0GrVjP56MDg" }
+                ],
+                tips: [
+                    "Full range of motion is crucial - deep stretch to full contraction",
+                    "Seated raises target the soleus; standing targets gastrocnemius",
+                    "High frequency training (4-6x/week) often works best",
+                    "Pause at the bottom and top of each rep"
+                ]
+            }
+        };
+
+        // Current view state
+        let currentView = 'front';
+        let selectedMuscle = null;
+
+        // View toggle functionality
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.dataset.view;
+                if (view === currentView) return;
+
+                currentView = view;
+                
+                // Update buttons
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Toggle SVG visibility
+                document.getElementById('front-view').style.display = view === 'front' ? 'block' : 'none';
+                document.getElementById('back-view').style.display = view === 'back' ? 'block' : 'none';
+
+                // Reapply selection if muscle exists in new view
+                if (selectedMuscle) {
+                    const activeView = document.getElementById(`${view}-view`);
+                    const muscleElements = activeView.querySelectorAll(`[data-muscle="${selectedMuscle}"]`);
+                    muscleElements.forEach(el => el.classList.add('active'));
+                }
+            });
+        });
+
+        // Muscle click functionality
+        document.querySelectorAll('.muscle-group').forEach(muscle => {
+            muscle.addEventListener('click', () => {
+                const muscleId = muscle.dataset.muscle;
+                selectMuscle(muscleId);
+            });
+        });
+
+        // Legend click functionality
+        document.querySelectorAll('.legend-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const muscleId = item.dataset.muscle;
+                selectMuscle(muscleId);
+
+                // Switch view if needed
+                const frontView = document.getElementById('front-view');
+                const backView = document.getElementById('back-view');
+                
+                const inFront = frontView.querySelector(`[data-muscle="${muscleId}"]`);
+                const inBack = backView.querySelector(`[data-muscle="${muscleId}"]`);
+
+                if (inBack && !inFront && currentView === 'front') {
+                    document.querySelector('[data-view="back"]').click();
+                } else if (inFront && !inBack && currentView === 'back') {
+                    document.querySelector('[data-view="front"]').click();
+                }
+            });
+        });
+
+        function selectMuscle(muscleId) {
+            // Clear previous selection
+            document.querySelectorAll('.muscle-group').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.legend-item').forEach(l => l.classList.remove('active'));
+
+            // Set new selection
+            selectedMuscle = muscleId;
+            document.querySelectorAll(`[data-muscle="${muscleId}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+
+            // Update info panel
+            updateInfoPanel(muscleId);
+        }
+
+        // Exercise viewer state
+        let currentExercise = null;
+
+        function getExerciseSuitability(exerciseName) {
+            const ageGroup = currentAgeGroup;
+            const suitability = exerciseSuitability[ageGroup];
+            return suitability[exerciseName] || suitability["default"] || "recommended";
+        }
+
+        function getAgeAlternative(exerciseName) {
+            const alternatives = ageExerciseAlternatives[currentAgeGroup];
+            return alternatives ? alternatives[exerciseName] : null;
+        }
+
+        function getSuitabilityLabel(suitability) {
+            switch(suitability) {
+                case "recommended": return "✓ Recommended";
+                case "caution": return "⚡ Use Caution";
+                case "not-recommended": return "⚠ Not Recommended";
+                default: return "";
+            }
+        }
+
+        // Extract YouTube video ID from URL
+        function getYouTubeVideoId(url) {
+            if (!url) return null;
+            const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regex);
+            return match ? match[1] : null;
+        }
+
+        function updateInfoPanel(muscleId) {
+            const data = muscleData[muscleId];
+            if (!data) return;
+
+            const panel = document.getElementById('info-panel');
+            const ageInfo = ageGroupInfo[currentAgeGroup];
+            
+            let exercisesHTML = data.exercises.map(ex => {
+                const suitability = getExerciseSuitability(ex.name);
+                const alternative = getAgeAlternative(ex.name);
+                const badgeClass = suitability;
+                
+                let alternativeHTML = '';
+                if (alternative) {
+                    alternativeHTML = `
+                        <div class="exercise-alternative">
+                            <span class="alt-label">${alternative.optional ? '💡 Alternative:' : '👉 Try Instead:'}</span>
+                            <span class="alt-name">${alternative.alt}</span>
+                            <span class="alt-reason">${alternative.reason}</span>
+                        </div>
+                    `;
+                }
+
+                // Add video indicator if exercise has video
+                let videoIndicator = ex.video ? `<span class="has-video-badge">▶ Video</span>` : '';
+                
+                return `
+                    <div class="exercise-card ${suitability === 'not-recommended' ? 'dimmed' : ''}" data-exercise="${ex.name}" onclick="showExercise('${ex.name.replace(/'/g, "\\'")}')">
+                        <div class="exercise-header">
+                            <div class="exercise-name">${ex.name}</div>
+                            <span class="age-badge ${badgeClass}">${getSuitabilityLabel(suitability)}</span>
+                        </div>
+                        <div class="exercise-details">${ex.details}</div>
+                        <div class="exercise-meta-row">
+                            <span class="exercise-type">${ex.type}</span>
+                            ${videoIndicator}
+                        </div>
+                        ${alternativeHTML}
+                    </div>
+                `;
+            }).join('');
+
+            let tipsHTML = data.tips.map(tip => `<li>${tip}</li>`).join('');
+
+            // Age-specific tips
+            let ageGuidelinesHTML = ageInfo.guidelines.map(g => `<li>${g}</li>`).join('');
+
+            panel.innerHTML = `
+                <div class="panel-header">
+                    <div class="muscle-icon">${data.icon}</div>
+                    <div>
+                        <div class="muscle-title">${data.name}</div>
+                        <div class="muscle-subtitle">${data.latin}</div>
+                    </div>
+                </div>
+
+                <div class="age-info-banner">
+                    <div class="age-info-icon">${ageInfo.icon}</div>
+                    <div>
+                        <div class="age-info-title">${ageInfo.title}</div>
+                        <div class="age-info-text">${ageInfo.description}</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="section-title">Overview</div>
+                    <p class="info-text">${data.description}</p>
+                </div>
+
+                <div class="info-section">
+                    <div class="section-title">Function</div>
+                    <p class="info-text">${data.function}</p>
+                </div>
+
+                <div class="info-section">
+                    <div class="section-title">Exercises for ${ageInfo.name}</div>
+                    <div class="exercise-list">
+                        ${exercisesHTML}
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="section-title">Pro Tips</div>
+                    <ul class="tips-list">
+                        ${tipsHTML}
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <div class="section-title">${ageInfo.name} Guidelines</div>
+                    <ul class="tips-list age-guidelines">
+                        ${ageGuidelinesHTML}
+                    </ul>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-value">${data.exercises.length}</div>
+                        <div class="stat-label">Exercises</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${data.tips.length}</div>
+                        <div class="stat-label">Tips</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2-3×</div>
+                        <div class="stat-label">Weekly</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Find exercise video URL by name
+        function getExerciseVideoUrl(exerciseName) {
+            for (const muscleKey in muscleData) {
+                const muscle = muscleData[muscleKey];
+                const exercise = muscle.exercises.find(ex => ex.name === exerciseName);
+                if (exercise && exercise.video) {
+                    return exercise.video;
+                }
+            }
+            return null;
+        }
+
+        // Show exercise animation
+        function showExercise(exerciseName) {
+            currentExercise = exerciseName;
+            
+            // Get animation data
+            const animData = exerciseAnimations[exerciseName] || defaultAnimation;
+            
+            // Hide body container, show exercise viewer
+            document.querySelector('.body-container').classList.add('hidden');
+            document.getElementById('exercise-viewer').classList.add('active');
+            document.getElementById('muscle-legend').style.display = 'none';
+            
+            // Update exercise title
+            document.getElementById('exercise-title').textContent = exerciseName;
+            
+            // Insert animation SVG
+            document.getElementById('exercise-animation').innerHTML = animData.svg;
+            
+            // Insert instructions
+            let instructionsHTML = animData.instructions.map((step, index) => `
+                <div class="instruction-step">
+                    <div class="step-number">${index + 1}</div>
+                    <div class="step-text">${step}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('exercise-instructions').innerHTML = instructionsHTML;
+
+            // Handle YouTube video player
+            const videoUrl = getExerciseVideoUrl(exerciseName);
+            const playerSection = document.getElementById('youtube-player-section');
+            const playerContainer = document.getElementById('youtube-player-container');
+
+            if (videoUrl) {
+                const videoId = getYouTubeVideoId(videoUrl);
+                if (videoId) {
+                    playerContainer.innerHTML = `
+                        <iframe 
+                            src="https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1" 
+                            title="${exerciseName} Tutorial"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    `;
+                    playerSection.classList.add('active');
+                } else {
+                    playerContainer.innerHTML = '<div class="no-video">Video unavailable</div>';
+                    playerSection.classList.add('active');
+                }
+            } else {
+                playerContainer.innerHTML = '';
+                playerSection.classList.remove('active');
+            }
+        }
+
+        // Back to muscle view
+        document.getElementById('back-to-muscle').addEventListener('click', () => {
+            // Show body container, hide exercise viewer
+            document.querySelector('.body-container').classList.remove('hidden');
+            document.getElementById('exercise-viewer').classList.remove('active');
+            document.getElementById('muscle-legend').style.display = 'flex';
+            
+            currentExercise = null;
+        });
+
+        // Age selector functionality
+        document.getElementById('age-select').addEventListener('change', (e) => {
+            currentAgeGroup = e.target.value;
+            
+            // If a muscle is selected, refresh the info panel
+            if (selectedMuscle) {
+                updateInfoPanel(selectedMuscle);
+            }
+        });
+    </script>
+</body>
+</html>
+
